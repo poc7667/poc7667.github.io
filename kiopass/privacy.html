@@ -24,7 +24,7 @@
     <strong>In short:</strong> Kio Pass is a zero-knowledge password and card vault. Your data is
     encrypted on your device with a key derived from your master password. The developer does not
     collect, receive, store, sell, or use the contents of your vault, and has no way to read them.
-    On iPhone and iPad the app can send anonymous usage analytics (which features are used, never
+    On iPhone, iPad and supported Mac versions, the app can send anonymous usage analytics (which features are used, never
     what you store or type). You can turn this off at any time in Settings.
   </div>
 
@@ -36,23 +36,22 @@
     <li>Face ID, Touch ID and Optic ID unlock use the secure hardware and keychain on your device. Kio Pass never receives biometric data.</li>
   </ul>
 
-  <h2>Anonymous usage analytics (iPhone and iPad)</h2>
+  <h2>Anonymous usage analytics</h2>
   <p>To learn which features are used and where the app fails, the iPhone and iPad app uses
   Google Analytics for Firebase. The setting <strong>Share anonymous usage analytics</strong>
   (in Settings) is on by default. When you turn it off, Google Analytics stops at once. In version 1.1.8 and earlier, a few events to our own cloud service (the tap on the switch, app sessions, and events already waiting on the device) can still be sent until you close the app completely and open it again. After that, nothing more is sent.</p>
   <p>What is sent:</p>
   <ul>
-    <li><strong>Feature use:</strong> events such as “an item was created”, “a login was copied”, “the vault was unlocked with Face ID”, “a screen was opened”, “an import finished”. Item events name only the kind of item (login, card, note…), never its contents. Also how soon after you first opened the app your first item was saved, and how you shared (message, mail, copy, AirDrop or other).</li>
+    <li><strong>Feature use:</strong> events such as “an item was created”, “a login was copied”, “the vault was unlocked with Face ID”, “a screen was opened”, “an import finished”. Item events name only the kind of item (login, card, note…), never its contents. Also how soon after you first opened the app your first item was saved, how you shared (message, mail, copy, AirDrop or other) and, in versions that report rating requests, whether the app asked you to rate it.</li>
     <li><strong>Rough sizes, not values:</strong> for a search, only a length range and a result-count range; for imports, exports and sharing, only an item-count range; for a card scan, whether it worked and how many digits were read, never the digits.</li>
     <li><strong>Errors:</strong> an error category and a numeric code when something fails, such as an iCloud sync error. No error messages.</li>
     <li><strong>Settings and unlocking:</strong> which settings you change, how you unlock, whether a permission was allowed, and how many times AutoFill was used.</li>
-    <li><strong>Purchases:</strong> that the upgrade screen was shown, where it was opened from and for how long, whether you tried to buy, which plan was chosen, trials, code redemptions and whether a purchase or a restore succeeded, was cancelled or failed. Google Analytics may also record App Store purchase events (product, price) on its own. Payment details are handled by Apple only.</li>
+    <li><strong>Purchases:</strong> that the upgrade screen was shown, where it was opened from and for how long, whether you tried to buy, which plan was chosen, trials, code redemptions and whether a purchase is pending and whether a purchase or a restore succeeded, was cancelled or failed. Google Analytics may also record App Store purchase events (product, price) on its own. Payment details are handled by Apple only.</li>
     <li><strong>Standard app data collected by Google Analytics:</strong> a random app-instance ID created for this installation, app version, device model, OS version, language, and an approximate region (country or city) that Google derives from your IP address. The IP address itself is not stored.</li>
   </ul>
   <p>The App Store version on iPhone and iPad also sends usage events to our own cloud service on
   Google Cloud, which passes them to <a href="https://posthog.com/privacy">PostHog</a>, our product
-  analytics provider: the kinds of events listed above, which screens you open and for how long, which buttons you tap, and setup steps. Values are fixed codes, counts or durations. These events carry the app version, iOS
-  version, device type, language setting, a random install code made by the app and a random anonymous
+  analytics provider: the kinds of events listed above, which screens you open and for how long, which buttons you tap, and setup steps. Values are fixed codes, counts or durations. The Mac app sends usage events only in versions that have the switch Share anonymous usage analytics in Settings: a smaller set, to our own cloud service and PostHog, never to Google Analytics. These events carry the app version, iOS or macOS version, device type, language setting, a random install code made by the app and a random anonymous
   user ID made by Firebase. The same setting turns them off.</p>
   <p>What is never sent: passwords, usernames, card numbers, notes, titles, website addresses,
   barcode values, photos, search text, your master password or recovery phrase, or anything else
@@ -66,7 +65,7 @@
   under the <a href="https://firebase.google.com/support/privacy">Firebase privacy terms</a>.
   Because the app never shows you these IDs, the developer cannot pick out your past
   events on request; Google Analytics data sent before you turn analytics off expires with that retention period.</p>
-  <p>The Mac app, and the AutoFill extensions on every device, do not send analytics. AutoFill only
+  <p>The AutoFill extensions on every device do not send analytics. AutoFill only
   keeps a running count (for example “3 logins filled”) on your device; the iPhone or iPad app sends
   that count the next time you open it, and only if analytics is on.</p>
 
@@ -112,7 +111,7 @@
 
   <h2>Your choices</h2>
   <ul>
-    <li>You can turn off anonymous usage analytics in Settings on iPhone and iPad.</li>
+    <li>You can turn off anonymous usage analytics in Settings on iPhone, iPad and Mac versions that include the switch.</li>
     <li>You can delete items, or your entire vault, from the app at any time. If iCloud sync is on, deletions are synced to your iCloud as well.</li>
     <li>You can remove the app's iCloud data in Settings (iPhone/iPad) or System Settings (Mac) → your Apple Account → iCloud → Manage Storage.</li>
     <li>You can manage or cancel a Kio Pass Pro subscription in your Apple Account's Subscriptions settings.</li>
